@@ -2,7 +2,7 @@
 
 GameFlix is a Spring Boot prototype for a video game subscription service. This repository contains the application code and the backend tests for my JUnit assignment.
 
--- What the tests cover --
+-- What do the tests cover --
 
 GameServiceTest.java uses JUnit 5 and Mockito to check that the service:
 
