@@ -1,3 +1,21 @@
+-- GameFlix Testing --
+
+GameFlix is a Spring Boot prototype for a video game subscription service. This repository contains the application code and the backend tests for my JUnit assignment.
+
+-- What the tests cover --
+
+GameServiceTest.java uses JUnit 5 and Mockito to check that the service:
+
+- Returns the game catalog.
+- Finds an existing game by its ID.
+- Reports “not found” when a game ID doesn’t exist.
+
+Mockito replaces the game repository during these tests, so they don’t need MySQL or Docker running.
+
+-- How to run the tests --
+
+Open the project in IntelliJ, right-click GameServiceTest.java under src/test/java, and select **Run GameServiceTest. You should see 3 tests passed.
+
 --- GameFlix Login and Registration API - Implement and Test Login & Registration Endpoints ---
 
 This Spring Boot application allows GameFlix members to register, log in, and view their account information through a protected endpoint.
