@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameFlix</title>
+<style>
+body {font: 1rem system-ui; margin: 2rem auto; padding: 0 1rem; max-width: 56rem; background: #f4f6fa; color: #172136}
+section {background: white; padding: 1rem; margin: 1rem 0; border: 1px solid #cbd3df; border-radius: .5rem}
+label {display: block; margin: .5rem 0} input,select,button {font: inherit; padding: .3rem}
+li {margin: .4rem 0} #message {min-height: 1.5em} button {cursor: pointer}
+</style>
+<script defer src="/gameflix.js" th:src="@{/gameflix.js}"></script></head>
+<body>
+<h1>GameFlix</h1>
+<p id="message" role="status"></p>
+<section id="guest">
+  <h2>Create an account</h2>
+  <form id="register">
+    <label>First name <input name="firstName" required maxlength="50"></label>
+    <label>Last name <input name="lastName" required maxlength="50"></label>
+    <label>Email <input name="email" type="email" required maxlength="191"></label>
+    <label>Password <input name="password" type="password" autocomplete="new-password" required></label>
+    <button>Register</button>
+  </form>
+  <h2>Sign in</h2>
+  <form id="login">
+    <label>Email <input name="email" type="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+</section>
+<div id="member" hidden>
+  <section><h2>My account</h2><p id="profile"></p><button id="logout" type="button">Sign out</button></section>
+  <section><h2>Game catalog</h2><ul id="games"></ul></section>
+  <section>
+    <h2>Subscription</h2><p id="subscription"></p>
+    <form id="plan"><label>Plan <select id="plans" name="plan" required></select></label><button>Select or change plan</button></form>
+    <button id="cancel" type="button">Cancel subscription</button>
+  </section>
+  <section>
+    <h2>Catalog administration</h2>
+    <p>Only the configured administrator can save or remove games.</p>
+    <form id="game">
+      <label>Game ID (leave empty to add) <input name="id" type="number" min="1" step="1"></label>
+      <label>Title <input name="title" required maxlength="120"></label>
+      <label>Genre <input name="genre" required maxlength="80"></label>
+      <button>Save game</button><button id="remove" type="button">Remove by ID</button>
+    </form>
+  </section>
+</div>
+</body></html>
